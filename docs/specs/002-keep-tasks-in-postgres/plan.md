@@ -10,6 +10,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Postgres task store, 503 on outage, ready probe and app factory
     files: [src/taskboard53_api/task_db.py, src/taskboard53_api/task_store.py, src/taskboard53_api/task_routes.py, src/taskboard53_api/main.py, tests/test_task_db.py, docs/env-vars.md, docs/project-notes.md]
