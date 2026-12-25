@@ -17,6 +17,13 @@ from scripts.outage_proxy import OutageProxy
 
 MakeClient = Callable[[str], TestClient]
 UNAVAILABLE = {"detail": "database unavailable"}
+MAX_SECONDS = 5  # each single request answers within this
+
+
+def _timed(send: Callable[..., Any], *args: Any, **kwargs: Any) -> tuple[Any, float]:
+    started = time.monotonic()
+    response = send(*args, **kwargs)
+    return response, time.monotonic() - started
 
 
 def _create(client: TestClient, payload: dict[str, Any]) -> dict[str, Any]:
@@ -74,11 +81,10 @@ def test_503_while_database_is_down_at_start(
 ):  # AC-002.4
     db_proxy.cut()
     client = make_client(db_proxy.url)  # the service starts although the database is down
-    started = time.monotonic()
-    post = client.post("/tasks", json={"title": "lost"})
-    get = client.get("/tasks")
-    ready = client.get("/ready")
-    assert time.monotonic() - started < 5 * 3
+    post, post_s = _timed(client.post, "/tasks", json={"title": "lost"})
+    get, get_s = _timed(client.get, "/tasks")
+    ready, ready_s = _timed(client.get, "/ready")
+    assert max(post_s, get_s, ready_s) < MAX_SECONDS
     assert post.status_code == 503
     assert post.json() == UNAVAILABLE
     assert get.status_code == 503
@@ -95,10 +101,9 @@ def test_503_when_database_goes_down_later_and_nothing_is_created(
     client = make_client(db_proxy.url)
     created = _create(client, {"title": "before"})
     db_proxy.cut()
-    started = time.monotonic()
-    post = client.post("/tasks", json={"title": "during"})
-    get = client.get("/tasks")
-    assert time.monotonic() - started < 5 * 2
+    post, post_s = _timed(client.post, "/tasks", json={"title": "during"})
+    get, get_s = _timed(client.get, "/tasks")
+    assert max(post_s, get_s) < MAX_SECONDS
     assert (post.status_code, post.json()) == (503, UNAVAILABLE)
     assert (get.status_code, get.json()) == (503, UNAVAILABLE)
     assert client.get("/ready").status_code == 503
@@ -161,21 +166,24 @@ def test_created_task_is_listed_with_id_title_due_date(
 
 
 @pytest.mark.parametrize(
-    "payload, loc",
+    "payload, loc, error_type",
     [
-        ({}, ["body", "title"]),
-        ({"title": ""}, ["body", "title"]),
-        ({"title": "   "}, ["body", "title"]),
-        ({"title": "x" * 201}, ["body", "title"]),
-        ({"title": "ok", "due_date": "2027-02-30"}, ["body", "due_date"]),
+        ({}, ["body", "title"], "missing"),
+        ({"title": ""}, ["body", "title"], "string_too_short"),
+        ({"title": "   "}, ["body", "title"], "value_error"),
+        ({"title": "x" * 201}, ["body", "title"], "string_too_long"),
+        ({"title": "ok", "due_date": "2027-02-30"}, ["body", "due_date"], None),
     ],
 )
 def test_invalid_input_still_answers_422_and_stores_nothing(
-    client: TestClient, payload: dict[str, Any], loc: list[str]
+    client: TestClient, payload: dict[str, Any], loc: list[str], error_type: str | None
 ):  # AC-002.6
     response = client.post("/tasks", json=payload)
     assert response.status_code == 422
-    assert loc in [entry["loc"] for entry in response.json()["detail"]]
+    detail = response.json()["detail"]
+    assert loc in [entry["loc"] for entry in detail]
+    if error_type is not None:
+        assert error_type in [entry["type"] for entry in detail if entry["loc"] == loc]
     assert client.get("/tasks").json() == []
 
 
