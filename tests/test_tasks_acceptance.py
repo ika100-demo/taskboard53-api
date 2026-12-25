@@ -1,7 +1,8 @@
 """Acceptance tests for spec 001: create and list in-memory tasks (AC-001.1 to AC-001.7).
 
 Each test runs against its own empty TaskStore, injected through the app's dependency override.
-The task modules are imported inside the fixture so a missing module fails the tests, not collection.
+The task modules are imported inside the fixture, so a missing module fails the tests
+and not the collection.
 """
 
 from __future__ import annotations
