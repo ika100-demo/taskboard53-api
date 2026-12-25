@@ -90,7 +90,7 @@ def database_url(postgres_url: str) -> Iterator[str]:
 @pytest.fixture()
 def make_client() -> Iterator[Callable[[str], TestClient]]:
     """Factory: url -> TestClient over a fresh app with its own PostgresTaskStore(url)."""
-    from taskboard53_api.task_db import PostgresTaskStore
+    from taskboard53_api.task_db import PostgresTaskStore  # noqa: I001
 
     from taskboard53_api.main import create_app
     from taskboard53_api.task_store import get_task_store
