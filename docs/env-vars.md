@@ -9,6 +9,12 @@ Configuration is read exclusively from environment variables. Defaults below are
 | `PORT` | `8080` | HTTP port the service listens on. |
 | `LOG_LEVEL` | `INFO` | Logging level. One of `DEBUG`, `INFO`, `WARNING`, `ERROR`. |
 
+## Database
+
+| Variable | Default | Description |
+|---|---|---|
+| `DATABASE_URL` | _(unset — the service starts, `/ready` answers 503 and `/tasks` answers 503)_ | libpq URL of the Postgres database holding the tasks, e.g. `postgresql://<host>:5432/<db>`; provided by the system's `postgres` resource. Read when the first request needs it, never at startup. Connect and statement timeouts are 3 s each. |
+
 ## Observability
 
 | Variable | Default | Description |
