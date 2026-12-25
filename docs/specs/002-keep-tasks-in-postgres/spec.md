@@ -1,7 +1,7 @@
 ---
 spec_id: 002-keep-tasks-in-postgres
 title: Keep tasks in Postgres
-status: approved
+status: building
 priority: P1
 shape: service-python
 parent: ika100-demo/taskboard53-gitops:001-persistent-tasks-in-postgres-with-a-web
@@ -181,3 +181,4 @@ database is down. Creation order is kept by a server-side insertion sequence, no
 
 - 2026-12-25 created from the system plan, with its criteria (spec 147)
 - 2026-12-25 approved
+- 2026-12-25 building
