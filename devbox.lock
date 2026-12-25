@@ -169,9 +169,6 @@
         }
       }
     },
-    "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#pip-audit": {
-      "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#pip-audit"
-    },
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
       "last_modified": "2026-12-11T21:24:11Z",
       "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c?lastModified=1797024251"
@@ -223,6 +220,70 @@
             }
           ],
           "store_path": "/nix/store/qvyjj82swpjclzyld9j3fffhbjhmgyzq-python3.14-mypy-2.1.0"
+        }
+      }
+    },
+    "pip-audit@2.10.1": {
+      "last_modified": "2026-12-17T07:46:21Z",
+      "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#pip-audit",
+      "source": "devbox-search",
+      "version": "2.10.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/3fhsabhr0jk5dx4nm14zmyl1qv2a3017-pip-audit-2.10.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/cr9g18xc5cbza915bsc4720v641bx4q5-pip-audit-2.10.1-dist"
+            }
+          ],
+          "store_path": "/nix/store/3fhsabhr0jk5dx4nm14zmyl1qv2a3017-pip-audit-2.10.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/2r187nqdhlz8n2yk74lnd48q9523afkm-pip-audit-2.10.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/kdm3iqvr0n9gjlpdwvm47zz5m047bxap-pip-audit-2.10.1-dist"
+            }
+          ],
+          "store_path": "/nix/store/2r187nqdhlz8n2yk74lnd48q9523afkm-pip-audit-2.10.1"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/ryhvwnd1mpff0yw07kqzriflnz4fdnl1-pip-audit-2.10.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/y20lk45p9dpwkkmc3170cl70srmk13i7-pip-audit-2.10.1-dist"
+            }
+          ],
+          "store_path": "/nix/store/ryhvwnd1mpff0yw07kqzriflnz4fdnl1-pip-audit-2.10.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/v38f4n3z33bq1pnnc239xr1adnj9canw-pip-audit-2.10.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/qiq6hi6jwwfiklvcq7jalr1s1br6ipym-pip-audit-2.10.1-dist"
+            }
+          ],
+          "store_path": "/nix/store/v38f4n3z33bq1pnnc239xr1adnj9canw-pip-audit-2.10.1"
         }
       }
     },
