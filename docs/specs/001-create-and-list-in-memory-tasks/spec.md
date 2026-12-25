@@ -23,7 +23,7 @@ As a client of the Task API, I want to list all tasks, so that I can see what ha
 - **AC-001.1** Given a running service, when a client sends `POST /tasks` with the JSON body `{"title": "Buy milk", "due_date": "2027-01-15"}`, then the response is 201 with a JSON body holding a non-empty string `id`, `"title": "Buy milk"` and `"due_date": "2027-01-15"`. (smoke)
 - **AC-001.2** Given a running service, when a client sends `POST /tasks` with `{"title": "Call Anna"}` and no `due_date` (or `"due_date": null`), then the response is 201 and the body holds an `id`, `"title": "Call Anna"` and `"due_date": null`.
 - **AC-001.3** Given tasks created one after another, when a client sends `GET /tasks`, then the response is 200 with a JSON array that contains each created task with the same `id`, `title` and `due_date` as returned on creation, in creation order (oldest first). (smoke)
-- **AC-001.4** Given a freshly started service with no task created, when a client sends `GET /tasks`, then the response is 200 with the empty JSON array `[]`.
+- ~~**AC-001.4**~~ superseded by AC-002.2 on 2026-12-25: Given a freshly started service with no task created, when a client sends `GET /tasks`, then the response is 200 with the empty JSON array `[]`.
 - **AC-001.5** Given a running service, when a client sends `POST /tasks` with a missing `title`, a `title` that is not a string, empty or whitespace only, or longer than 200 characters, then the response is 422 naming the field `title`, and a following `GET /tasks` does not contain such a task.
 - **AC-001.6** Given a running service, when a client sends `POST /tasks` with a `due_date` that is not a calendar date in the form `YYYY-MM-DD` (for example `"tomorrow"`, `"15.01.2027"` or `"2027-02-30"`), then the response is 422 naming the field `due_date`, and no task is created.
 - **AC-001.7** Given a running service, when a client sends `POST /tasks` with a body that is not a JSON object (for example malformed JSON or a JSON array), then the response is 422 and no task is created.
@@ -60,3 +60,4 @@ As a client of the Task API, I want to list all tasks, so that I can see what ha
 - 2026-12-25 approved
 - 2026-12-25 building
 - 2026-12-25 done
+- 2026-12-25 AC-001.4 superseded by AC-002.2
